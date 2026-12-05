@@ -1,0 +1,10 @@
+php_version: "8.6"
+framework: laravel
+framework_version: "13"
+services:
+  - mailpit
+  - mysql
+  - redis
+  - rustfs
+workers:
+  - vite
