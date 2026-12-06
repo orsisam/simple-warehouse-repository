@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\Warehouse;
+
+class WarehouseRepository
+{
+    public function getAll(array $fields)
+    {
+        // Menggunakan with products.category agar
+        // tidak hanya mengambil product saja tapi juga category dari product tersebut
+        return Warehouse::select($fields)
+            ->with(['products.category'])
+            ->latest()
+            ->paginate(10);
+    }
+
+    public function getById(int $id, array $fields)
+    {
+        return Warehouse::select($fields)
+            ->with(['products.category'])
+            ->findOrFail($id);
+    }
+
+    public function create(array $data)
+    {
+        return Warehouse::create($data);
+    }
+
+    public function update(int $id, array $data)
+    {
+        $warehouse = Warehouse::findOrFail($id);
+        $warehouse->update($data);
+
+        return $warehouse;
+    }
+
+    public function delete(int $id)
+    {
+        $warehouse = Warehouse::findOrFail($id);
+        $warehouse->delete();
+    }
+}
